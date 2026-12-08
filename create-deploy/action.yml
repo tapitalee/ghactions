@@ -42,13 +42,13 @@ runs:
       env:
         TAPIT_TOKEN: ${{ inputs.tapit-token }}
         TAPIT_BASEURL: ${{ inputs.tapit-baseurl }}
-        DOCKER_TAG: ${{ inputs.docker_tag && inputs.docker_tag || env.GITHUB_SHA_SHORT }}
+        DOCKER_TAG: ${{ inputs.docker_tag && inputs.docker_tag || env.GIT_SHA_SHORT }}
       run: |
         tapit create deploy docker_tag="$DOCKER_TAG" tag="$TAPIT_TAG" git_hash=`git rev-parse HEAD` initiator="${{ github.triggering_actor }}"
     - name: Create deploy summary
       shell: bash
       env:
-        DOCKER_TAG: ${{ inputs.docker_tag && inputs.docker_tag || env.GITHUB_SHA_SHORT }}
+        DOCKER_TAG: ${{ inputs.docker_tag && inputs.docker_tag || env.GIT_SHA_SHORT }}
       run: |
         echo "### 🚀 Tapit Image Deploy Summary" >> $GITHUB_STEP_SUMMARY
         echo "- **Docker Tag**: $DOCKER_TAG" >> $GITHUB_STEP_SUMMARY

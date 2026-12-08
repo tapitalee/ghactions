@@ -47,7 +47,7 @@ runs:
       env:
         TAPIT_TOKEN: ${{ inputs.tapit-token }}
         TAPIT_BASEURL: ${{ inputs.tapit-baseurl }}
-        DOCKER_TAG: ${{ inputs.docker_tag != '' && inputs.docker_tag || env.GITHUB_SHA_SHORT }}
+        DOCKER_TAG: ${{ inputs.docker_tag != '' && inputs.docker_tag || env.GIT_SHA_SHORT }}
       run: |
         if tapit show image docker_tag="$DOCKER_TAG" ; then
           echo "Image exists, creating deploy..."
@@ -61,5 +61,5 @@ runs:
       shell: bash
       run: |
         echo "### 🚀 Tapit Image Deploy Summary" >> $GITHUB_STEP_SUMMARY
-        echo "- **Docker Tag**: ${{ inputs.docker_tag != '' && inputs.docker_tag || env.GITHUB_SHA_SHORT }}" >> $GITHUB_STEP_SUMMARY
+        echo "- **Docker Tag**: ${{ inputs.docker_tag != '' && inputs.docker_tag || env.GIT_SHA_SHORT }}" >> $GITHUB_STEP_SUMMARY
         echo "- **Initiator**: ${{ github.triggering_actor }}" >> $GITHUB_STEP_SUMMARY

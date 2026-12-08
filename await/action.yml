@@ -15,7 +15,7 @@ inputs:
     description: 'Arguments to pass to the tapit command'
     required: true
   all:
-    description: 'All records to match condition { fieldname: myvalue }''
+    description: 'All records to match condition { fieldname: myvalue }'
     required: true
 
 

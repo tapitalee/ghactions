@@ -21,6 +21,11 @@ inputs:
     description: "Optional domain name to attach to preview app"
     required: false
 
+outputs:
+  hostname:
+    description: "Domain name attached to the preview app (empty if no domain was given)"
+    value: ${{ steps.preview.outputs.hostname }}
+
 runs:
   using: 'composite'
   steps:
@@ -34,16 +39,12 @@ runs:
       shell: bash
       if: ${{ inputs.app_name != '' }}
       run: echo "TAPIT_APP=${{ inputs.app_name }}" >> $GITHUB_ENV
-    - name: Set short SHA
-      id: sha
-      shell: bash
-      run: echo "GITHUB_SHA_SHORT=${GITHUB_SHA::16}" >> $GITHUB_ENV
     - name: Create Preview app
+      id: preview
       shell: bash
       env:
         TAPIT_TOKEN: ${{ inputs.tapit-token }}
         TAPIT_BASEURL: ${{ inputs.tapit-baseurl }}
-        DOCKER_TAG: ${{ inputs.docker_tag && inputs.docker_tag || env.GITHUB_SHA_SHORT }}
       run: |
         tapit create preview "${{ inputs.preview_app_name }}" delete_in_days="${{ inputs.delete_in_days }}" domain="${{ inputs.domain }}" --wait
         echo "hostname=${{ inputs.domain }}" >> "$GITHUB_OUTPUT"

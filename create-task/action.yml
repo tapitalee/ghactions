@@ -5,6 +5,9 @@ inputs:
   tapit-token:
     description: 'Tapit authentication token'
     required: true
+  tapit-baseurl:
+    description: 'Tapit API'
+    required: false
   command:
     description: 'Command'
     required: true
@@ -46,5 +49,6 @@ runs:
         TAPIT_TOKEN: ${{ inputs.tapit-token }}
         TAPIT_BASEURL: ${{ inputs.tapit-baseurl }}
         DOCKER_TAG: ${{ inputs.docker_tag && inputs.docker_tag || env.GITHUB_SHA_SHORT }}
+        TASK_COMMAND: ${{ inputs.command }}
       run: |
-        tapit create task "${{ inputs.command }}" docker_tag="$DOCKER_TAG" memory="${{ inputs.memory }}" cpu="${{ inputs.cpu }}" initiator="${{ github.triggering_actor }}" -w
+        tapit create task "$TASK_COMMAND" docker_tag="$DOCKER_TAG" memory="${{ inputs.memory }}" cpu="${{ inputs.cpu }}" initiator="${{ github.triggering_actor }}" -w

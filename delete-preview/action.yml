@@ -33,6 +33,5 @@ runs:
       env:
         TAPIT_TOKEN: ${{ inputs.tapit-token }}
         TAPIT_BASEURL: ${{ inputs.tapit-baseurl }}
-        DOCKER_TAG: ${{ inputs.docker_tag && inputs.docker_tag || env.GITHUB_SHA_SHORT }}
       run: |
         tapit delete --force preview "${{ inputs.preview_app_name }}"
