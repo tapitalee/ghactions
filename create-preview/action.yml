@@ -25,6 +25,9 @@ outputs:
   hostname:
     description: "Domain name attached to the preview app (empty if no domain was given)"
     value: ${{ steps.preview.outputs.hostname }}
+  url:
+    description: "https:// URL of the preview app (empty if no domain was given). Use as the job's environment url to get a GitHub deployment on the PR"
+    value: ${{ steps.preview.outputs.url }}
 
 runs:
   using: 'composite'
@@ -48,3 +51,8 @@ runs:
       run: |
         tapit create preview "${{ inputs.preview_app_name }}" delete_in_days="${{ inputs.delete_in_days }}" domain="${{ inputs.domain }}" --wait
         echo "hostname=${{ inputs.domain }}" >> "$GITHUB_OUTPUT"
+        if [ -n "${{ inputs.domain }}" ]; then
+          echo "url=https://${{ inputs.domain }}" >> "$GITHUB_OUTPUT"
+        else
+          echo "url=" >> "$GITHUB_OUTPUT"
+        fi
